@@ -1,0 +1,34 @@
+# SETUP 
+## Install UV
+-- macOS\Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+-- Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+## Create Virtual environment
+
+    # Create virtual environment and activate it
+    uv venv
+    .venv\Scripts\activate
+
+    # Install dependencies
+    uv add mcp[cli] httpx
+
+# RUN
+    uv run binance_server.py
+
+# Setup MCP Client
+## Claude for Desktop
+Open your Claude for Desktop App configuration file (`claude_desktop_config.json`)  in a text editor. And add the mcp server like so:
+
+    "binance": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "{folder_path}",
+        "run",
+        "binance_server.py"
+      ]
+    }
+
+Note: Find Claude for Desktop App details on [here](https://modelcontextprotocol.io/quickstart/user) for help 
