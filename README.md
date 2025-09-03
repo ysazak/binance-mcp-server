@@ -17,7 +17,9 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 # RUN
     uv run binance_server.py
 
-# Setup MCP Client
+# Test MCP Server
+## MCP Inspector
+Run `npx @modelcontextprotocol/inspector uv run binance_server.py` command in terminal
 ## Claude for Desktop
 Open your Claude for Desktop App configuration file (`claude_desktop_config.json`)  in a text editor. And add the mcp server like so:
 
