@@ -18,7 +18,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
   ## STDIO
     uv run binance_server.py
   ## Streamable HTTP
-    uv run fastmcp run binance_server.py --transport http --port 8000  --log-level INFO
+    uv run --env-file .env.local --  fastmcp run binance_server.py   --transport http   --port 8000   --log-level INFO 
 
 # Test MCP Server
 ## MCP Inspector
@@ -37,3 +37,9 @@ Open your Claude for Desktop App configuration file (`claude_desktop_config.json
     }
 
 Note: Find Claude for Desktop App details on [here](https://modelcontextprotocol.io/quickstart/user) for help 
+
+# Deploy
+## FastMCP Cloud
+Follow https://gofastmcp.com/deployment/fastmcp-cloud
+
+## Cloudflare

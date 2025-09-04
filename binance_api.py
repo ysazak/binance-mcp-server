@@ -1,8 +1,9 @@
 import httpx
 from datetime import datetime, timezone
+import os
 
 # Constants for the Binance API
-BINANCE_API_URL = "https://api.binance.com/api/v3/"
+BINANCE_API_URL = os.getenv("BINANCE_API_URL", "https://api.binance.com/api/v3/")
 USER_AGENT = "mcp-binance-server/1.0"
 
 # --- API Helper Functions ---
