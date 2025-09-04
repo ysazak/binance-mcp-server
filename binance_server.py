@@ -1,7 +1,5 @@
-from mcp.server.fastmcp import FastMCP
-from mcp.server.fastmcp.prompts import base
+from fastmcp import FastMCP
 from pydantic import BaseModel, Field
-
 from binance_api import make_binance_request, get_average_price_for_datetime
 
 # Initialize the MCP server
@@ -75,7 +73,7 @@ async def get_24hr_ticker(symbol: str) -> Ticker24hr:
 
 # --- MCP Prompts for User Guidance ---
 @mcp.prompt(title="Current Crypto Market Overview")
-def market_overview(symbol: str) -> list[base.Message]:
+def market_overview(symbol: str) -> str:
     """
     Generates a prompt to get a market overview for a crypto symbol, including 
     its current price and 24-hour change statistics.
@@ -83,15 +81,12 @@ def market_overview(symbol: str) -> list[base.Message]:
     Args:
         symbol: The trading pair symbol, e.g., 'BTCUSDT'.
     """
-    return [
-        base.UserMessage(
-            f"Please provide a comprehensive market overview for {symbol}. "
-            "Use the available tools to get its current price and 24-hour statistics. "
-            "Highlight the price change percentage, high and low prices, "
-            "and total trade volume over the last 24 hours."
-        )
-    ]
-
+    return (
+        f"Please provide a comprehensive market overview for {symbol}. "
+        "Use the available tools to get its current price and 24-hour statistics. "
+        "Highlight the price change percentage, high and low prices, "
+        "and total trade volume over the last 24 hours."
+    )
 
 @mcp.prompt(title="Simulate Trade")
 async def simulate_trade(
@@ -125,4 +120,5 @@ async def simulate_trade(
     return result.model_dump()
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    # mcp.run(transport="stdio")
+    mcp.run()

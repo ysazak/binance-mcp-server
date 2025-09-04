@@ -14,8 +14,11 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
     # Install dependencies
     uv add mcp[cli] httpx
 
-# RUN
+# Run Locally
+  ## STDIO
     uv run binance_server.py
+  ## Streamable HTTP
+    uv run fastmcp run binance_server.py --transport http --port 8000  --log-level INFO
 
 # Test MCP Server
 ## MCP Inspector
